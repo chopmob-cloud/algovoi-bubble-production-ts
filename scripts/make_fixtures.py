@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Generate cross-language test fixtures from the frozen Python reference.
 
-Reads the pinned Bubble v1.0.0 core source (digest-checked) and the
+Reads the pinned Bubble v1.0.1 core source (digest-checked) and the
 algovoi-bubble-production Python source, then writes test/fixtures/core_vectors.json.
 Run with Python 3.12 and cryptography 51.x:
 
@@ -18,15 +18,15 @@ import json
 import sys
 from pathlib import Path
 
-# Source digest over the published Bubble v1.0.0 src tree (code commit
-# 84a9320, archive 417631b, tree b58f3ef; tag v1.0.0 -> tag object 81c51bc3
-# -> docs-only commit 9c0b1843 whose src tree equals 84a9320) computed with
-# the conftest.py algorithm (relative posix path + NUL + bytes + NUL,
-# excluding __pycache__, *.pyc and *.egg-info tooling metadata). The production
-# repository conftest.py pins the same core digest since the owner pin fix;
-# egg-info directories are build metadata, not reference source, and a clean
-# reference checkout has none.
-CORE_SOURCE_SHA256 = "1f781320879b58ba07f1814a1e74a72d3f784912e267a11df0b9a796d3901000"
+# Source digest over the pinned Bubble v1.0.1 src tree (code commit
+# da3bfef5aa67e67dfbf50ac3f0cd66c77f6cc530, tag point
+# c6ee5bac64cd466317650e0c80614005a11085db; the tag-point docs commit has the
+# same src tree) computed with the production conftest.py algorithm (relative
+# posix path + NUL + bytes + NUL, excluding __pycache__, *.pyc and *.egg-info
+# tooling metadata). The production repository conftest.py pins the same core
+# digest; egg-info directories are build metadata, not reference source, and a
+# clean reference checkout has none.
+CORE_SOURCE_SHA256 = "b20ffb376701d8adc9f1547c6830799993163932a6dc975dd81231679140c4fc"
 PRODUCTION_SOURCE_SHA256 = "c2d78847c2d9dba5dbd023cf46368c9e0006069713fc87b89066b5fdba5a8e86"
 
 

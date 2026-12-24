@@ -3,21 +3,22 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Node 20.19+](https://img.shields.io/badge/Node-20.19%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript 5.6+](https://img.shields.io/badge/TypeScript-5.6%2B-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Bubble core v1.0.0](https://img.shields.io/badge/Bubble%20core-v1.0.0-238636)](https://github.com/chopmob-cloud/algovoi-bubble/releases/tag/v1.0.0)
+[![Bubble core v1.0.1](https://img.shields.io/badge/Bubble%20core-v1.0.1-238636)](https://github.com/chopmob-cloud/algovoi-bubble/releases/tag/v1.0.1)
 
 TypeScript port of the `algovoi-bubble-production` 0.1.0 control overlay. It
-consumes the frozen AlgoVoi Bubble v1.0.0 core without changing the ERA KDF,
+consumes the pinned AlgoVoi Bubble v1.0.1 core without changing the ERA KDF,
 the seal format, or the independent destruction path. Modules carry the same
-names as the Python reference.
+names as the Python reference. The TypeScript core ports the ten v1.0.0 modules
+under `src/core/`; the v1.0.1 Python-only `era_destroy` module is not ported.
 
-**Status:** 0.1.0. Public source repository; not yet published to npm.
+**Status:** 0.1.0. Private repository since 2026-12-24; not published to npm.
 
 ## Binding
 
-- Core source commit `84a9320e5d60828d1165687fbae96b261fdf3017`
-- Core tag point `9c0b184326d3eb78f97aaa4e4a64a47832a62086` (v1.0.0)
-- Core wheel sha256 `4a8be00c7d7309dad47aa25250caa87419e78fed144e2b9d38dba6a4b3cf9d1a`
-- Core `src` digest `1f781320879b58ba07f1814a1e74a72d3f784912e267a11df0b9a796d3901000`
+- Core source commit `da3bfef5aa67e67dfbf50ac3f0cd66c77f6cc530`
+- Core tag point `c6ee5bac64cd466317650e0c80614005a11085db` (v1.0.1)
+- Core wheel sha256 `c946526a2059ad481806e6a0a938bc60236a2c6ba74536f9b3dde627b6f24147`
+- Core `src` digest `b20ffb376701d8adc9f1547c6830799993163932a6dc975dd81231679140c4fc`
 
 ## Build and test
 
