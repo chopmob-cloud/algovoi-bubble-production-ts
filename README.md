@@ -5,7 +5,7 @@ consumes the frozen AlgoVoi Bubble v1.0.0 core without changing the ERA KDF,
 the seal format, or the independent destruction path. Modules carry the same
 names as the Python reference.
 
-**Status:** 0.1.0. Repository is private and not yet published to npm.
+**Status:** 0.1.0. Public source repository; not yet published to npm.
 
 ## Binding
 
@@ -91,6 +91,23 @@ Top-level namespaces: `amphibious_quorum`, `audit_log`, `broker_client`,
   `SO_PEERCRED`, and `broker_launcher` reports that as a configuration error.
 - **Key files:** private key files must be owner-only on POSIX. The test
   helpers copy key fixtures into a temporary directory with mode 0600.
+
+## Related
+
+<!-- related:begin -->
+Part of the AlgoVoi **security** category — [browse the security category](https://github.com/chopmob-cloud?tab=repositories&q=topic%3Asecurity).
+
+- [`algovoi-bubble`](https://github.com/chopmob-cloud/algovoi-bubble): the Bubble v1.0.0 protocol reference release
+- [`algovoi-bubble-production`](https://github.com/chopmob-cloud/algovoi-bubble-production): the Python reference this port is bound to
+- [`algovoi-agent-trust-bench`](https://github.com/chopmob-cloud/algovoi-agent-trust-bench): the open adversarial x402 security test suite
+- [`algovoi-secure-hub`](https://github.com/chopmob-cloud/algovoi-secure-hub): the self-hosted security and trust hub
+- [`algovoi-advisories`](https://github.com/chopmob-cloud/algovoi-advisories): Public security advisories for AlgoVoi software and services
+- [`algovoi-fabric`](https://github.com/chopmob-cloud/algovoi-fabric): Security composition core for agentic commerce
+- [`algovoi-keystone`](https://github.com/chopmob-cloud/algovoi-keystone): the Keystone L2 SDK
+- [`algovoi-substrate`](https://github.com/chopmob-cloud/algovoi-substrate): the JCS (RFC 8785) canonicalisation substrate underneath
+
+_Foundation: [`algovoi-keystone`](https://github.com/chopmob-cloud/algovoi-keystone) (Keystone L2 SDK), [`algovoi-substrate`](https://github.com/chopmob-cloud/algovoi-substrate) (JCS substrate)._
+<!-- related:end -->
 
 ## License
 
