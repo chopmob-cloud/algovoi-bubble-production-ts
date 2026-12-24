@@ -5,7 +5,7 @@
 [![TypeScript 5.6+](https://img.shields.io/badge/TypeScript-5.6%2B-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Bubble core v1.0.1](https://img.shields.io/badge/Bubble%20core-v1.0.1-238636)](https://github.com/chopmob-cloud/algovoi-bubble/releases/tag/v1.0.1)
 
-TypeScript port of the `algovoi-bubble-production` 0.1.1 control overlay. It
+TypeScript port of the `algovoi-bubble-production` 0.1.2 control overlay. It
 consumes the pinned AlgoVoi Bubble v1.0.1 core without changing the ERA KDF,
 the seal format, or the independent destruction path. Modules carry the same
 names as the Python reference. The TypeScript core ports the ten v1.0.0 modules
@@ -14,7 +14,7 @@ both the legacy share-derived functions and the custodian-bound
 `TerminalEraVault`; `runEraFlow` accepts an optional `terminalCustodian` for
 the custodian-bound checks.
 
-**Status:** 0.1.1. Private repository since 2026-12-24; not published to npm.
+**Status:** 0.1.2. Private repository since 2026-12-24; not published to npm.
 
 ## Terminal era path
 
@@ -75,10 +75,10 @@ Top-level namespaces: `amphibious_quorum`, `audit_log`, `broker_client`,
 - **Rotation state MAC binds item records:** the TypeScript `RotationManager`
   authenticates `plan_id`, the sorted `expected_items` list and every item
   record keyed by its id (`habitat`, `new_blob`, `old_blob`). A rotation state
-  written by Python 0.1.0 or 0.1.1 (whose MAC covers only `plan_id` and
+  written by Python 0.1.0, 0.1.1 or 0.1.2 (whose MAC covers only `plan_id` and
   `expected_items`) is therefore refused as `rotation expected item set is
   unauthenticated` and cannot be resumed in TypeScript; there is no automatic
-  migration. Python 0.1.0 and 0.1.1 likewise refuse a state written by this port. `scripts/make_fixtures.py` writes the bound MAC into the rotation
+  migration. Python 0.1.0, 0.1.1 and 0.1.2 likewise refuse a state written by this port. `scripts/make_fixtures.py` writes the bound MAC into the rotation
   fixture it generates so the port's fixtures remain loadable. The reference
   broker launcher always passes `allowedUids`, which the Unix-socket broker
   refuses, so that launcher cannot start by design and fails closed.

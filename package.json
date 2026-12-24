@@ -1,6 +1,6 @@
 {
   "name": "algovoi-bubble-production",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Additive post-v1 production control overlays for AlgoVoi Bubble (TypeScript port, bound to the pinned Bubble v1.0.1 primitives)",
   "type": "module",
   "license": "Apache-2.0",
