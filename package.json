@@ -1,7 +1,7 @@
 {
   "name": "algovoi-bubble-production",
   "version": "0.1.0",
-  "description": "Additive post-v1 production control overlays for AlgoVoi Bubble (TypeScript port, bound to the frozen Bubble v1.0.0 primitives)",
+  "description": "Additive post-v1 production control overlays for AlgoVoi Bubble (TypeScript port, bound to the pinned Bubble v1.0.1 primitives)",
   "type": "module",
   "license": "Apache-2.0",
   "main": "dist/index.js",
@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test test/core.test.mjs test/write_all.test.mjs test/production_common.test.mjs test/store_verify.test.mjs test/germline_soma.test.mjs test/amphibious_quorum.test.mjs test/surfacing.test.mjs test/production_profile.test.mjs test/era_vault.test.mjs test/era_production_flow.test.mjs test/signer_stack.test.mjs test/ops.test.mjs test/pkcs11_backend.test.mjs test/metrics_http.test.mjs test/rotation.test.mjs test/broker.test.mjs test/ceremony.test.mjs test/tls_revocation.test.mjs test/witness_transport.test.mjs test/transport_tls.test.mjs test/witness_launcher.test.mjs test/broker_launcher.test.mjs test/ceremony_launcher.test.mjs test/entry.test.mjs"
+    "test": "npm run build && node --test test/core.test.mjs test/write_all.test.mjs test/production_common.test.mjs test/store_verify.test.mjs test/germline_soma.test.mjs test/amphibious_quorum.test.mjs test/surfacing.test.mjs test/production_profile.test.mjs test/era_destroy.test.mjs test/era_vault.test.mjs test/era_terminal_vault.test.mjs test/era_production_flow.test.mjs test/signer_stack.test.mjs test/ops.test.mjs test/pkcs11_backend.test.mjs test/metrics_http.test.mjs test/rotation.test.mjs test/broker.test.mjs test/ceremony.test.mjs test/tls_revocation.test.mjs test/witness_transport.test.mjs test/transport_tls.test.mjs test/witness_launcher.test.mjs test/broker_launcher.test.mjs test/ceremony_launcher.test.mjs test/entry.test.mjs"
   },
   "dependencies": {
     "@noble/ciphers": "^2.5.0",

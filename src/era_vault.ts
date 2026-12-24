@@ -9,6 +9,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes, utf8 } from "./core/bytes.js";
 import * as BL from "./core/bubble_life.js";
 import * as EC from "./core/era_custody.js";
+import * as ED from "./core/era_destroy.js";
 import * as ES from "./core/epoch_store.js";
 
 export const VAULT_SUITE = "bubble-production-era-vault-v1";
@@ -141,5 +142,154 @@ export function destroyEra(options: {
       throw new EraVaultError(`era vault destroy failed: ${error.message}`);
     }
     throw error;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Custodian-bound terminal path (Bubble v1.0.1 era_destroy)
+// ---------------------------------------------------------------------------
+//
+// Unlike the legacy share-derived functions above, TerminalEraVault keeps
+// era keys only inside the supplied EraDestroyCustodian and stores just a
+// random store id and tombstones on disk. It requires a genuine
+// non-exportable custodian with no restorable key backup; ReferenceCustodian
+// is a test double and must be constructed with allowInsecureSandbox: true.
+
+export class TerminalEraVault {
+  private readonly store: ED.DestroyableEraStore;
+
+  constructor(
+    storePath: string,
+    options: { custodian: ED.EraDestroyCustodian; window?: number },
+  ) {
+    try {
+      this.store = new ED.DestroyableEraStore(String(storePath), {
+        custodian: options.custodian,
+        window: options.window ?? VAULT_WINDOW,
+      });
+    } catch (error) {
+      throw new EraVaultError(
+        `era vault store refused: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+
+  storeId(): Uint8Array {
+    try {
+      return this.store.storeId;
+    } catch (error) {
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault store refused: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  create(era: number): void {
+    try {
+      this.store.create(era);
+    } catch (error) {
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault create failed: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  seal(
+    plaintext: unknown,
+    options: { era: number; habitat: Uint8Array; epoch?: number },
+  ): Uint8Array {
+    if (!(plaintext instanceof Uint8Array)) {
+      throw new EraVaultError("plaintext must be bytes");
+    }
+    const epoch = options.epoch ?? options.era;
+    try {
+      return this.store.seal(options.era, plaintext, { epoch, habitat: options.habitat });
+    } catch (error) {
+      if (error instanceof ED.EraUnknownError) {
+        try {
+          this.store.create(options.era);
+          return this.store.seal(options.era, plaintext, { epoch, habitat: options.habitat });
+        } catch (retryError) {
+          if (retryError instanceof ED.EraDestroyError || retryError instanceof ED.CustodianError) {
+            throw new EraVaultError(`era vault seal failed: ${retryError.message}`);
+          }
+          throw retryError;
+        }
+      }
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault seal failed: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  open(
+    blob: unknown,
+    options: { era: number; habitat: Uint8Array; epoch?: number },
+  ): Uint8Array {
+    if (!(blob instanceof Uint8Array)) {
+      throw new EraVaultError("blob must be bytes");
+    }
+    try {
+      return this.store.open_(options.era, blob, {
+        epoch: options.epoch ?? options.era,
+        habitat: options.habitat,
+      });
+    } catch (error) {
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault open failed: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  destroy(era: number): boolean {
+    try {
+      return this.store.destroy(era);
+    } catch (error) {
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault destroy failed: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  status(era: number): string {
+    try {
+      return this.store.status(era);
+    } catch (error) {
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault status failed: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  eras(): number[] {
+    try {
+      return this.store.eras();
+    } catch (error) {
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault eras failed: ${error.message}`);
+      }
+      throw error;
+    }
+  }
+
+  prune(current: number): number[] {
+    try {
+      return this.store.prune(current);
+    } catch (error) {
+      if (error instanceof ED.PruneIncompleteError) {
+        const incomplete = new EraVaultError(`era vault prune failed: ${error.message}`);
+        throw incomplete;
+      }
+      if (error instanceof ED.EraDestroyError || error instanceof ED.CustodianError) {
+        throw new EraVaultError(`era vault prune failed: ${error.message}`);
+      }
+      throw error;
+    }
   }
 }

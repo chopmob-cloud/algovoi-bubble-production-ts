@@ -76,3 +76,25 @@ test("era_production_flow: assertEraFlow fails closed", () => {
     /ERA production flow refused: production_profile_ready/,
   );
 });
+
+test("era_production_flow: optional terminal custodian path is proven", async () => {
+  const ED = await import("../dist/core/era_destroy.js");
+  const report = EF.runEraFlow(PROFILE, {
+    terminalCustodian: new ED.ReferenceCustodian({ allowInsecureSandbox: true }),
+  });
+  assert.equal(report.ok, true);
+  assert.equal(report.checks.length, 26);
+  const checks = new Map(report.checks);
+  for (const name of [
+    "terminal_era_custodian_round_trip",
+    "terminal_era_destroy_refused",
+    "terminal_era_backup_cannot_resurrect",
+  ]) {
+    assert.equal(checks.get(name), true, name);
+  }
+  EF.assertEraFlow(report);
+  assert.throws(
+    () => EF.runEraFlow(PROFILE, { terminalCustodian: {} }),
+    (error) => error instanceof EF.EraFlowError && /terminal era flow refused/.test(error.message),
+  );
+});

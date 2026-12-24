@@ -46,6 +46,7 @@ test("entry: package entry exports every module namespace", () => {
     "chain_context",
     "epoch_store",
     "era_custody",
+    "era_destroy",
     "era_kdf",
     "era_verify",
     "shamir_split",

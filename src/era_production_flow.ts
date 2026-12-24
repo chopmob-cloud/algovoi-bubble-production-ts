@@ -6,6 +6,10 @@
 // ERA key derivation and seal/open -> germline-approved rotation -> new split
 // and re-seal -> old/new domain separation -> ERA store shred refusal.
 
+// Pass options.terminalCustodian to additionally exercise the custodian-bound
+// TerminalEraVault path on the rotated era: seal/open, terminal destroy,
+// refusal after destroy, and refusal after restoring a pre-destroy index backup.
+
 import { sha256 } from "@noble/hashes/sha2.js";
 import * as fs from "node:fs";
 import * as os from "node:os";
@@ -14,6 +18,7 @@ import * as AQ from "./amphibious_quorum.js";
 import { bytesToHex, concatBytes, utf8 } from "./core/bytes.js";
 import * as BL from "./core/bubble_life.js";
 import * as EC from "./core/era_custody.js";
+import * as ED from "./core/era_destroy.js";
 import * as EK from "./core/era_kdf.js";
 import * as EV from "./core/era_verify.js";
 import * as GS from "./germline_soma.js";
@@ -202,7 +207,12 @@ function tempStore(prefix: string): string {
 
 export function runEraFlow(
   profile: unknown,
-  options: { habitat?: Uint8Array; payload?: Uint8Array; era?: number } = {},
+  options: {
+    habitat?: Uint8Array;
+    payload?: Uint8Array;
+    era?: number;
+    terminalCustodian?: ED.EraDestroyCustodian;
+  } = {},
 ): EraFlowReport {
   let habitat = options.habitat ?? utf8("flow-habitat");
   let payload = options.payload ?? utf8("complete ERA production flow payload");
@@ -228,6 +238,7 @@ export function runEraFlow(
   const era = eraValue;
   let vaultDir: string | null = null;
   let rotatedVaultDir: string | null = null;
+  let terminalDir: string | null = null;
   try {
     const checks: [string, boolean][] = [];
     const germline = GS.createGermline();
@@ -563,6 +574,59 @@ export function runEraFlow(
     );
     check(checks, "shred_removes_store_copy_and_shares_cannot_rederive", afterShredRefused);
 
+    if (options.terminalCustodian !== undefined) {
+      terminalDir = tempStore("bubble-era-flow-terminal-vault-");
+      try {
+        const terminalVault = new EVLT.TerminalEraVault(terminalDir, {
+          custodian: options.terminalCustodian,
+          window: EVLT.VAULT_WINDOW,
+        });
+        const terminalBlob = terminalVault.seal(rotatedPayload, {
+          era: rotated.era,
+          habitat,
+        });
+        check(
+          checks,
+          "terminal_era_custodian_round_trip",
+          bytesEqual(terminalVault.open(terminalBlob, { era: rotated.era, habitat }), rotatedPayload),
+        );
+        const indexPath = path.join(terminalDir, "index.json");
+        const indexBackup = fs.readFileSync(indexPath);
+        const destroyedTerminal = terminalVault.destroy(rotated.era);
+        const refusedAfterDestroy = raises([EVLT.EraVaultError], () =>
+          terminalVault.open(terminalBlob, { era: rotated.era, habitat }),
+        );
+        check(
+          checks,
+          "terminal_era_destroy_refused",
+          destroyedTerminal === true &&
+            terminalVault.destroy(rotated.era) === false &&
+            refusedAfterDestroy,
+        );
+        fs.writeFileSync(indexPath, indexBackup);
+        const restoredTerminal = new EVLT.TerminalEraVault(terminalDir, {
+          custodian: options.terminalCustodian,
+          window: EVLT.VAULT_WINDOW,
+        });
+        check(
+          checks,
+          "terminal_era_backup_cannot_resurrect",
+          raises([EVLT.EraVaultError], () =>
+            restoredTerminal.open(terminalBlob, { era: rotated.era, habitat }),
+          ) && restoredTerminal.status(rotated.era) === ED.STATUS_DESTROYED,
+        );
+      } catch (error) {
+        if (
+          error instanceof EVLT.EraVaultError ||
+          error instanceof ED.EraDestroyError ||
+          error instanceof ED.CustodianError
+        ) {
+          throw new EraFlowError(`terminal era flow refused: ${error.message}`);
+        }
+        throw error;
+      }
+    }
+
     return {
       ok: checks.every(([, ok]) => ok),
       checks,
@@ -577,6 +641,7 @@ export function runEraFlow(
   } finally {
     if (vaultDir !== null) fs.rmSync(vaultDir, { recursive: true, force: true });
     if (rotatedVaultDir !== null) fs.rmSync(rotatedVaultDir, { recursive: true, force: true });
+    if (terminalDir !== null) fs.rmSync(terminalDir, { recursive: true, force: true });
   }
 }
 

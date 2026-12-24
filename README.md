@@ -9,9 +9,21 @@ TypeScript port of the `algovoi-bubble-production` 0.1.0 control overlay. It
 consumes the pinned AlgoVoi Bubble v1.0.1 core without changing the ERA KDF,
 the seal format, or the independent destruction path. Modules carry the same
 names as the Python reference. The TypeScript core ports the ten v1.0.0 modules
-under `src/core/`; the v1.0.1 Python-only `era_destroy` module is not ported.
+and the v1.0.1 `era_destroy` module under `src/core/`, and `era_vault` exports
+both the legacy share-derived functions and the custodian-bound
+`TerminalEraVault`; `runEraFlow` accepts an optional `terminalCustodian` for
+the custodian-bound checks.
 
 **Status:** 0.1.0. Private repository since 2026-12-24; not published to npm.
+
+## Terminal era path
+
+`TerminalEraVault` keeps per-era keys only inside an injected
+`EraDestroyCustodian` (`destroy` is terminal only with a real non-exportable
+custodian and no restorable key backup). The store directory holds a random
+store id and tombstones, never key material. `ReferenceCustodian` is an
+in-process test double and must be constructed with
+`{ allowInsecureSandbox: true }`.
 
 ## Binding
 
@@ -55,8 +67,8 @@ Top-level namespaces: `amphibious_quorum`, `audit_log`, `broker_client`,
 `witness_service`.
 
 `core` re-exports `bubble_life`, `bytes`, `canon`, `chain_context`,
-`epoch_store`, `era_custody`, `era_kdf`, `era_verify`, `shamir_split` and
-`sign_binding`.
+`epoch_store`, `era_custody`, `era_destroy`, `era_kdf`, `era_verify`,
+`shamir_split` and `sign_binding`.
 
 ## Deviations from the Python reference
 
@@ -103,7 +115,7 @@ Top-level namespaces: `amphibious_quorum`, `audit_log`, `broker_client`,
 <!-- related:begin -->
 Part of the AlgoVoi **security** category — [browse the security category](https://github.com/chopmob-cloud?tab=repositories&q=topic%3Asecurity).
 
-- [`algovoi-bubble`](https://github.com/chopmob-cloud/algovoi-bubble): the Bubble v1.0.0 protocol reference release
+- [`algovoi-bubble`](https://github.com/chopmob-cloud/algovoi-bubble): the Bubble v1.0.1 protocol reference release
 - [`algovoi-bubble-production`](https://github.com/chopmob-cloud/algovoi-bubble-production): the Python reference this port is bound to
 - [`algovoi-agent-trust-bench`](https://github.com/chopmob-cloud/algovoi-agent-trust-bench): the open adversarial x402 security test suite
 - [`algovoi-secure-hub`](https://github.com/chopmob-cloud/algovoi-secure-hub): the self-hosted security and trust hub
