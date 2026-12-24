@@ -1,5 +1,10 @@
 # AlgoVoi Bubble production overlays (TypeScript port)
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Node 20.19+](https://img.shields.io/badge/Node-20.19%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![TypeScript 5.6+](https://img.shields.io/badge/TypeScript-5.6%2B-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Bubble core v1.0.0](https://img.shields.io/badge/Bubble%20core-v1.0.0-238636)](https://github.com/chopmob-cloud/algovoi-bubble/releases/tag/v1.0.0)
+
 TypeScript port of the `algovoi-bubble-production` 0.1.0 control overlay. It
 consumes the frozen AlgoVoi Bubble v1.0.0 core without changing the ERA KDF,
 the seal format, or the independent destruction path. Modules carry the same
