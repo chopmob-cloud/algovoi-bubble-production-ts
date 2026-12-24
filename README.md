@@ -21,7 +21,8 @@ the custodian-bound checks.
 `TerminalEraVault` keeps per-era keys only inside an injected
 `EraDestroyCustodian` (`destroy` is terminal only with a real non-exportable
 custodian and no restorable key backup). The store directory holds a random
-store id and tombstones, never key material. `ReferenceCustodian` is an
+store id, the era numbers and pending/destroyed tombstones, never key
+material. `ReferenceCustodian` is an
 in-process test double and must be constructed with
 `{ allowInsecureSandbox: true }`.
 
