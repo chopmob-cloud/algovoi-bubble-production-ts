@@ -1,0 +1,97 @@
+# AlgoVoi Bubble production overlays (TypeScript port)
+
+TypeScript port of the `algovoi-bubble-production` 0.1.0 control overlay. It
+consumes the frozen AlgoVoi Bubble v1.0.0 core without changing the ERA KDF,
+the seal format, or the independent destruction path. Modules carry the same
+names as the Python reference.
+
+**Status:** 0.1.0. Repository is private and not yet published to npm.
+
+## Binding
+
+- Core source commit `84a9320e5d60828d1165687fbae96b261fdf3017`
+- Core tag point `9c0b184326d3eb78f97aaa4e4a64a47832a62086` (v1.0.0)
+- Core wheel sha256 `4a8be00c7d7309dad47aa25250caa87419e78fed144e2b9d38dba6a4b3cf9d1a`
+- Core `src` digest `1f781320879b58ba07f1814a1e74a72d3f784912e267a11df0b9a796d3901000`
+
+## Build and test
+
+Requires Node 20.19 or newer (built and tested on Node 24).
+
+```sh
+npm ci
+npm run build
+npm test
+```
+
+Runtime dependencies are the pure JavaScript `@noble/curves`, `@noble/hashes`,
+`@noble/ciphers` and `@noble/post-quantum` packages.
+
+## Public entry
+
+The package entry exports one namespace per module:
+
+```js
+import { core, key_store, production_profile } from "algovoi-bubble-production";
+
+const text = core.canon.dumps({ b: 1, a: "x" }); // '{"a": "x", "b": 1}'
+const kp = key_store.loadHybridKeypair("/etc/bubble-broker/broker.key");
+const report = production_profile.validateProductionProfile(profile, topology, broker, deployment);
+```
+
+Top-level namespaces: `amphibious_quorum`, `audit_log`, `broker_client`,
+`broker_launcher`, `broker_service`, `ceremony`, `ceremony_launcher`,
+`ceremony_worker`, `composite_signer`, `core`, `era_production_flow`,
+`era_vault`, `germline_soma`, `key_store`, `metrics_http`, `pkcs11_backend`,
+`production_common`, `production_metrics`, `production_profile`, `rotation`,
+`signer_adapter`, `surfacing`, `tls_channel`, `tls_der`, `tls_revocation`,
+`transport_tls`, `witness`, `witness_client`, `witness_launcher`,
+`witness_service`.
+
+`core` re-exports `bubble_life`, `bytes`, `canon`, `chain_context`,
+`epoch_store`, `era_custody`, `era_kdf`, `era_verify`, `shamir_split` and
+`sign_binding`.
+
+## Deviations from the Python reference
+
+- **Rotation state MAC binds item records:** the TypeScript `RotationManager`
+  authenticates `plan_id`, the sorted `expected_items` list and every item
+  record keyed by its id (`habitat`, `new_blob`, `old_blob`). A rotation state
+  written by Python 0.1.0 (whose MAC covers only `plan_id` and
+  `expected_items`) is therefore refused as `rotation expected item set is
+  unauthenticated` and cannot be resumed in TypeScript; there is no automatic
+  migration. Python 0.1.0 likewise refuses a state written by this port. `scripts/make_fixtures.py` writes the bound MAC into the rotation
+  fixture it generates so the port's fixtures remain loadable. The reference
+  broker launcher always passes `allowedUids`, which the Unix-socket broker
+  refuses, so that launcher cannot start by design and fails closed.
+- **Numbers in canonical JSON:** JavaScript has one number type. Integral
+  `number` values serialise as Python integers (the shape production payloads
+  carry). JSON float tokens parsed by `core.canon.loads()` are returned as
+  `PyFloat`, and callers that need float semantics for an integral value pass
+  `new core.canon.PyFloat(value)`. A bare JavaScript literal `1.0` is the same
+  runtime value as `1`, so it prints as `1`.
+- **Asynchronous surfaces:** `WitnessTLSServer`, `BrokerTLSServer` and the
+  other servers are event driven and their `start()`/`stop()` return promises.
+  The synchronous clients (`WitnessClient`, `BrokerClient` and
+  `httpPostOcspSync`) perform their network exchange in a short lived Node
+  helper process so they remain callable synchronously. `witness_launcher.main`
+  and `broker_launcher.main` are async; `ceremony_launcher.main(argv)` is
+  synchronous and returns an exit code.
+- **Memory locking:** Node has no `mlockall` binding. `lock_memory()` is a
+  no-op on Windows and fails closed on POSIX with `memory locking failed;
+  refusing to start`; set `BUBBLE_WITNESS_MEMLOCK=0` or
+  `BUBBLE_BROKER_MEMLOCK=0` to start without memory locking.
+- **TLS:** servers pin TLS 1.3 (`minVersion`/`maxVersion`) and disable session
+  tickets with `SSL_OP_NO_TICKET`. Socket handling is event driven rather than
+  thread based.
+- **Locks:** the witness uses an exclusive sidecar `<state>.lock.ts`; the
+  ceremony `<state>.lock` marker provides in-process exclusion only. Unix
+  socket transport refuses to start on Windows; `BrokerUnixServer` refuses a
+  non-null `allowedUids` at construction because Node does not expose
+  `SO_PEERCRED`, and `broker_launcher` reports that as a configuration error.
+- **Key files:** private key files must be owner-only on POSIX. The test
+  helpers copy key fixtures into a temporary directory with mode 0600.
+
+## License
+
+Apache-2.0. See `LICENSE`.

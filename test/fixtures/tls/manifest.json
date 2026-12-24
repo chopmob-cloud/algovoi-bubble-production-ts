@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-24T02:06:39.500487+00:00",
+  "generated_at_epoch": 1798077999,
+  "ca_subject_der_sha256": "6ce04c2182a944dd8e56c3c30a70773422bc40d7071b248b7ddc84ffd1a7f8dc",
+  "server_serial": 282623096212242554274540384925680085295830564965,
+  "client_serial": 245297257966315725910390115575588136388055122120,
+  "ocsp_request_der_hex": "3071306f306d306b3069300d0609608648016503040201050004206ce04c2182a944dd8e56c3c30a70773422bc40d7071b248b7ddc84ffd1a7f8dc04206371aa81bcee1c9379463a67fabe0d6e8dedf08f0c868fe3b181b2025c5864590214318142088603456307f876dff623adfd5b468065",
+  "files": {
+    "ca.der": {
+      "size": 354,
+      "sha256": "3c2cf7df4b1a39f102dcf069790227283517c9944ff1508f725d93542d7421e0"
+    },
+    "ca.pem": {
+      "size": 534,
+      "sha256": "e0b5f9bc7b47f1e3bdbfcb6ef5bc644d85ec8cd1d3106d1a5d9b8004ade8df24"
+    },
+    "client-dup-cn.key": {
+      "size": 241,
+      "sha256": "342a79f392e0399b9b419ec2ae923f7e78b1cc9cee30461e05b9a2201eef00f1"
+    },
+    "client-dup-cn.pem": {
+      "size": 591,
+      "sha256": "831e8a03f8b3912d3f5673101e7dbf837091a5956837ded778652aa672ea1873"
+    },
+    "client-expired.key": {
+      "size": 241,
+      "sha256": "faa53377a72ea9725307cf6f078c46ceede6ced144cf444f8d601c731d6279c0"
+    },
+    "client-expired.pem": {
+      "size": 566,
+      "sha256": "2caeb6312aeb1354a5e0746fa9bf78a6515dae47123278e808b98961867014ca"
+    },
+    "client-no-cn.key": {
+      "size": 241,
+      "sha256": "ca1706fef541c473e1a82f14e1f9965e61bbdfb77a48eb949283750ad22af3cb"
+    },
+    "client-no-cn.pem": {
+      "size": 566,
+      "sha256": "4561e2db9b2f21be873a6864f02347d2acdaa305fcbcb68cd587ee0d13cafd45"
+    },
+    "client-wrong-cn.key": {
+      "size": 241,
+      "sha256": "18bed0d3f946363c0239f2d11261d52d51b3433cef952edee7d647e38bcb2a5d"
+    },
+    "client-wrong-cn.pem": {
+      "size": 566,
+      "sha256": "a98eda29d9def624c1701e4591894974391fa839b36e4dab9443151d61425b35"
+    },
+    "client-wrong-eku.key": {
+      "size": 241,
+      "sha256": "e627aaa012556239082d58039289c10686130f4f26aeeea7c0ca22f58c22485a"
+    },
+    "client-wrong-eku.pem": {
+      "size": 566,
+      "sha256": "90982464d1a5cc5ef8682d85f4be1a8cebd1e996c160f0924780e850f8ad9244"
+    },
+    "client.der": {
+      "size": 389,
+      "sha256": "860d9ecb191b4e2f62ec7f11b4b7852747d7c5543680ec172004a5aade049421"
+    },
+    "client.key": {
+      "size": 241,
+      "sha256": "c5b77a4fed52f0cd7bb5f5ea301a02fef9b5aa8adf507f844b67710adf0661c6"
+    },
+    "client.pem": {
+      "size": 583,
+      "sha256": "a958e3508b49ae9c6e69a2fcc04907afabbb461a1bf6615515089a2f2ce36bfd"
+    },
+    "crl-bad-sig.pem": {
+      "size": 276,
+      "sha256": "b2cb03d638a071474630f3908c0c9692cd9a483e0259c8670d74c68073b731c0"
+    },
+    "crl-future.pem": {
+      "size": 276,
+      "sha256": "66eeed9fa3a33c2236c4731a22c37613ec5c8857c42eb1e7ec4ee8d7dd063cef"
+    },
+    "crl-good.pem": {
+      "size": 276,
+      "sha256": "1a550a93e1ed44b02d7c969bb6dfff7d9163acbdb96ef73f60c9f38b6f453833"
+    },
+    "crl-revoked-client.pem": {
+      "size": 333,
+      "sha256": "3be754c062b6204c8ba0d11836d48e0285736e84c7bd8474f792b0fbb21f18a9"
+    },
+    "crl-revoked.pem": {
+      "size": 333,
+      "sha256": "cb757b60e7aa12ebd365212cb8a2103d965759c85afab6e5e75b3651ea15d3dd"
+    },
+    "crl-stale.pem": {
+      "size": 276,
+      "sha256": "87c574b1a03bd48652898b1b17d3d6382d258f706d335d328eb1de64384c25bc"
+    },
+    "crl-wrong-issuer.pem": {
+      "size": 264,
+      "sha256": "3baab00ecc982fdf84c687e0ff37c935e201a7d87a1a07aaa69300161cf96c74"
+    },
+    "ocsp-bad-sig.der": {
+      "size": 314,
+      "sha256": "707f58f9dbe8b0c8cb8787472d8d6c33f8213bcd6e6591068efaaf0a1fc21a4a"
+    },
+    "ocsp-future.der": {
+      "size": 315,
+      "sha256": "3c7b8eca0b3ea85afd8b312258026b45aafe014b1b49c34e5ac968b8041827ac"
+    },
+    "ocsp-good.der": {
+      "size": 314,
+      "sha256": "2d02000b045bf35444662b357905dbae1b176358752b91cc797e3082e4d7130c"
+    },
+    "ocsp-revoked.der": {
+      "size": 331,
+      "sha256": "7cd2ca4987bea9baed7e7603788f0d00cb1fd6b1503aa7b200a7484b436035f5"
+    },
+    "ocsp-stale.der": {
+      "size": 315,
+      "sha256": "6325d5c5e510c9682045389d9ef5ec5629fae49458336019e825a9f5d01b09b8"
+    },
+    "ocsp-unknown.der": {
+      "size": 314,
+      "sha256": "e14c6b566dd9547fc43530f14c3fc5c32d581c0c9895928139e9c05a09eff773"
+    },
+    "ocsp-unsuccessful.der": {
+      "size": 5,
+      "sha256": "bebe2853a3485d1c2e5c5be4249183e0ddaff9f87de71652371700a89d937128"
+    },
+    "ocsp-wrong-serial.der": {
+      "size": 316,
+      "sha256": "5ab9e764d80ed9811da56e1710db56bb7487a99becbd88b2862dc13a3b900dde"
+    },
+    "rogue-ca.pem": {
+      "size": 505,
+      "sha256": "3f0aed4baafdc17d859c285ade128ccf825e777b5b032cf52c28afe60566a54d"
+    },
+    "server-expired.key": {
+      "size": 241,
+      "sha256": "833dbccc08fd94fcd75f90546ecfb8c0320a3dfec2d429ddf108dada7a10d217"
+    },
+    "server-expired.pem": {
+      "size": 591,
+      "sha256": "a76c97f8e93cd808ce6d6e0ec827d6e69d1ad41fea533890b47051409fefa913"
+    },
+    "server-wrong-eku.key": {
+      "size": 241,
+      "sha256": "4597a1a2278e9db8f2d976539f80e94a97d89a936985184864563506a6df9f64"
+    },
+    "server-wrong-eku.pem": {
+      "size": 591,
+      "sha256": "64e07e82baa0c2adbfd8819c08912d65fe1d6e352f0ca79301a9b7b96cbe5e98"
+    },
+    "server-wrong-san.key": {
+      "size": 241,
+      "sha256": "2865353ea858ce2f9218ac88bed9545d0493542815437eabaf41da5079745980"
+    },
+    "server-wrong-san.pem": {
+      "size": 583,
+      "sha256": "753181289acecc9e51214dff5032400aa228bbb53b91b9b777c0e2c160a6d6b5"
+    },
+    "server.der": {
+      "size": 395,
+      "sha256": "f7ee032d39a1e6247d88df62a381322b08af9e06d7c9ca854fd7102ef4f12cad"
+    },
+    "server.key": {
+      "size": 241,
+      "sha256": "fb526f70dea9d96b9702fa8bb9c0520c65744118880f6402640d2290ddd4a6c3"
+    },
+    "server.pem": {
+      "size": 591,
+      "sha256": "fe27f6be6abb8721a7a9d1eff700ed36e6e7a0d38e8cf8f7a4d64d8ab632f8df"
+    },
+    "wrong-client.key": {
+      "size": 241,
+      "sha256": "bf3da7cd7e32db8b52f6cdb7e397b5642c5b639f110ef603a10e0c55d0b09e6b"
+    },
+    "wrong-client.pem": {
+      "size": 570,
+      "sha256": "a4c47904816e96db7d8df2b3e5aaff23d1728efc6cf48751b3de6889c154c6ea"
+    }
+  }
+}

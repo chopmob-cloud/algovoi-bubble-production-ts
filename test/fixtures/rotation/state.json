@@ -1,0 +1,25 @@
+{
+  "expected_items": [
+    "item-0",
+    "item-1"
+  ],
+  "expected_mac": "5c016fea5ea01908b3cfcdbc880b77979e1a9404278c56f3066c08cb5842a1cb",
+  "finalized": false,
+  "items": {
+    "item-0": {
+      "habitat": "726f746174696f6e2d68616269746174",
+      "new_blob": "d0d1be2663f0483eaac2153d7bb8ac13447457a14d4962e3d848de5e2642cd7f6d4028baac",
+      "old_blob": "82c6de44d6038139ebede6434fc13d7b8bc5157d8922c1c2ee88e7369b3c85c23eec1e6c11"
+    },
+    "item-1": {
+      "habitat": "726f746174696f6e2d68616269746174",
+      "new_blob": "db975cb54819185779c51d966983d60081f4ffa6b51c3b5fcfa0bd3add016bc319a18f8429",
+      "old_blob": "f7be390010c9ee0fb40ceb857f89d240243f45d6804cedc3dc35eca387c4d3c6fa1dda80d3"
+    }
+  },
+  "new_commitment": "bb391415c05e39d77ca17381d3be3f7d0cd5e5332e5a579311adaa0aa62106e9",
+  "old_commitment": "deb0e38ced1e41de6f92e70e80c418d2d356afaaa99e26f5939dbc7d3ef4772a",
+  "plan_id": "8e24d3726447fec9e1233adc0df1d034dc4ca350efb7aed7a184bf60f8e2682a",
+  "retired": false,
+  "schema": "bubble-production-rotation-state-v1"
+}
