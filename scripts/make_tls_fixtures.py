@@ -32,7 +32,7 @@ def _issue_ca(common_name: str):
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - timedelta(hours=1))
-        .not_valid_after(now + timedelta(days=2))
+        .not_valid_after(now + timedelta(days=365 * 50))
         .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
         .add_extension(
             x509.KeyUsage(
@@ -89,7 +89,7 @@ def _issue_leaf(
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - timedelta(days=2 if expired else 0, hours=1))
         .not_valid_after(
-            now - timedelta(days=1) if expired else now + timedelta(days=1)
+            now - timedelta(days=1) if expired else now + timedelta(days=365 * 10)
         )
         .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
         .add_extension(
@@ -358,7 +358,7 @@ def main() -> int:
                 "size": len(data),
                 "sha256": hashlib.sha256(data).hexdigest(),
             }
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {len(manifest['files'])} files to {out}")
     return 0
 
