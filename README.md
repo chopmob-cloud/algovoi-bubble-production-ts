@@ -14,7 +14,7 @@ both the legacy share-derived functions and the custodian-bound
 `TerminalEraVault`; `runEraFlow` accepts an optional `terminalCustodian` for
 the custodian-bound checks.
 
-**Status:** 0.1.2. Private repository since 2026-12-24; not published to npm.
+**Status:** 0.1.2. Not published to npm.
 
 ## Terminal era path
 
