@@ -4,6 +4,7 @@
 [![Node 20.19+](https://img.shields.io/badge/Node-20.19%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript 5.6+](https://img.shields.io/badge/TypeScript-5.6%2B-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Bubble core v1.0.1](https://img.shields.io/badge/Bubble%20core-v1.0.1-238636)](https://github.com/chopmob-cloud/algovoi-bubble/releases/tag/v1.0.1)
+[![GitHub release](https://img.shields.io/github/v/release/chopmob-cloud/algovoi-bubble-production-ts)](https://github.com/chopmob-cloud/algovoi-bubble-production-ts/releases/tag/v0.1.2)
 
 TypeScript port of the `algovoi-bubble-production` 0.1.2 control overlay. It
 consumes the pinned AlgoVoi Bubble v1.0.1 core without changing the ERA KDF,
@@ -119,6 +120,7 @@ Part of the AlgoVoi **security** category — [browse the security category](htt
 - [`algovoi-bubble`](https://github.com/chopmob-cloud/algovoi-bubble): the Bubble v1.0.1 protocol reference release
 - [`algovoi-bubble-production`](https://github.com/chopmob-cloud/algovoi-bubble-production): the Python reference this port is bound to
 - [`algovoi-bubble-production-go`](https://github.com/chopmob-cloud/algovoi-bubble-production-go): the completed Go sibling port
+- [`algovoi-bubble-production-rust`](https://github.com/chopmob-cloud/algovoi-bubble-production-rust): the completed Rust sibling port
 - [`algovoi-agent-trust-bench`](https://github.com/chopmob-cloud/algovoi-agent-trust-bench): the open adversarial x402 security test suite
 - [`algovoi-secure-hub`](https://github.com/chopmob-cloud/algovoi-secure-hub): the self-hosted security and trust hub
 - [`algovoi-advisories`](https://github.com/chopmob-cloud/algovoi-advisories): Public security advisories for AlgoVoi software and services
